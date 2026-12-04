@@ -157,6 +157,30 @@ python3 scripts/validate_frida_mcp.py                 # offline: templates, JS s
 python3 scripts/validate_frida_mcp.py --scripts --target=<pid or app id>   # also run every template live
 ```
 
+## What this adds over Frida, and what it deliberately does not
+
+Frida itself is a complete, general toolkit. These layers exist because the
+skill docs show the same five costs on every engagement — not because any of
+Frida's capabilities are missing.
+
+| Cost in plain binding use | Layer here |
+| --- | --- |
+| Frida 17 ships no Java/ObjC bridge | `include=["java"\|"objc"\|"metro"]`, `bundle=True` |
+| Every task starts from a blank script | 15 parameterized `hook_template`s |
+| Hook failures point into the bundle, not the source | line-preserving `__fk_guard` rewriting |
+| `console.log` never reaches the host | `FlightRecorder` on the log channel |
+| Knowledge dies with the session | `.fk/lessons.jsonl` + `trace_lessons` |
+
+Deliberately **not** wrapped, so keep using them directly:
+
+- **Frida's own wire protocol / transport internals** — diagnostic value, not
+  a repeated task; see `skills/frida/references/concepts/transport-internals.md`.
+- **Stalker / instruction-level tracing** — very high overhead and target-
+  specific config; a template would misrepresent it.
+- **frida-server provisioning** — it is an environment operation with device-
+  specific paths/policy; the CLI docs already cover it.
+- **A GUI** — the output is messages an agent reads; a UI would be decoration.
+
 ## Security note
 
 This server grants its client the **full power of Frida**: attaching to and
