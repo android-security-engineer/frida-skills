@@ -11,6 +11,7 @@ matching your symptom.
 | Doc | Symptom |
 | --- | --- |
 | [no-device-no-server.md](no-device-no-server.md) | "Failed to enumerate processes" / device list empty. |
+| [frida-17-java-bridge.md](frida-17-java-bridge.md) | `ReferenceError: Java is not defined` — Frida 17 ships no Java/ObjC bridge. |
 | [version-skew.md](version-skew.md) | Weird protocol errors — host `frida` vs device `frida-server` mismatch. |
 | [abi-mismatch.md](abi-mismatch.md) | Server won't run / crashes — wrong arch (arm64 vs arm vs x86_64). |
 | [permission-ptrace.md](permission-ptrace.md) | "unable to access process" / "not permitted" locally. |

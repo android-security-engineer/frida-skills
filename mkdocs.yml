@@ -269,6 +269,7 @@ nav:
 - 排障 Troubleshooting:
     - 排障 Troubleshooting 索引: references/troubleshooting/index.md
     - no-device-no-server: references/troubleshooting/no-device-no-server.md
+    - frida-17-java-bridge: references/troubleshooting/frida-17-java-bridge.md
     - version-skew: references/troubleshooting/version-skew.md
     - abi-mismatch: references/troubleshooting/abi-mismatch.md
     - permission-ptrace: references/troubleshooting/permission-ptrace.md

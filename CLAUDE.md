@@ -53,9 +53,29 @@ verified against 17.15.3.
 exposes Frida to agents as callable tools (discovery + one-shot `run_script` + a
 stateful session/script API over a lock-guarded registry, since Frida delivers
 messages on its own reactor thread). It's a *runtime* integration, complementary to
-the skills (which are *knowledge*). Note: FastMCP's structured-output schema trips a
-pydantic issue for scalar returns, so tools use `structured_output=False`. See
-`frida-mcp/README.md`.
+the skills (which are *knowledge*).
+
+On top of the plain binding it adds **agent-enablement layers** that the skills'
+docs show are the real friction points:
+
+- **Bridges on demand** — Frida 17's `frida-server` bundles no Java/ObjC bridge
+  (`Java.perform` ⇒ `ReferenceError`). `run_script(include=["java"|"objc"|"metro"])`
+  prepends prebuilt esbuild bundles (`frida-mcp/assets/bridges/`); `bundle=True`
+  compiles ES imports with `frida-compile`.
+- **Hook templates** — `hook_templates.py` holds parameterized versions of the
+  verified hooks from `skills/frida/references` (`hook_template`, `quick_capture`).
+- **Line-accurate rewriting** — `InstrumentationExecutor` (`_core.py`) wraps
+  `Java.perform`/`ObjC.perform` callbacks without moving line numbers, so runtime
+  errors still point at user source.
+- **Flight recorder** — console lines, script errors, target stdout/stderr, crashes
+  captured host-side (Frida does not deliver `console.log` via `script.on("message")`).
+- **Lesson store** — `record=True` persists per-site args/returns/backtraces to
+  `frida-mcp/.fk/lessons.jsonl`; `trace_lessons` reads them back.
+
+Runtime deps of those layers: Node.js (`esbuild`/`frida-compile`). Note: FastMCP's
+structured-output schema trips a pydantic issue for scalar returns, so tools use
+`structured_output=False`. Validate with
+`python3 frida-mcp/scripts/validate_frida_mcp.py`. See `frida-mcp/README.md`.
 
 ## Building
 
